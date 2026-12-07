@@ -1,5 +1,5 @@
 interface:
   display_name: "Review PR"
-  short_description: "Review, fix findings, and get a PR or stack ready"
+  short_description: "Review a PR or stack at its tip, visually, with a merge plan"
 policy:
   allow_implicit_invocation: true
