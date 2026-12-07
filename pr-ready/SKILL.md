@@ -20,8 +20,8 @@ Look for the bots the repo expects: config files such as `.coderabbit.yaml`, `.g
 
 ## Loop
 
-1. **Wait** for checks and bot reviews on the head commit. Use the harness's pull request watch tool when it has one; otherwise `gh pr checks <pr> --watch`, then check the reviews.
-2. **Fix failed checks.** Read the logs (`gh run view <run> --log-failed`), reproduce locally, fix in the layer that owns the cause. Rerun a failure that looks flaky once; a second failure is real. A failure also present on trunk goes to the owner.
+1. **Inspect** the checks, reviews, draft state, and mergeability on each current head. Work through actionable items on all layers before waiting.
+2. **Fix failed checks and conflicts.** Read failure logs (`gh run view <run> --log-failed`), reproduce locally, and fix in the layer that owns the cause. Rerun a failure that looks flaky once. A failure also present on trunk goes to the owner. Update the affected branch from its base and resolve conflicts within scope.
 3. **Address comments.** Read every unresolved thread and comment:
 
    ```bash
@@ -32,7 +32,8 @@ Look for the bots the repo expects: config files such as `.coderabbit.yaml`, `.g
    gh pr view <pr> --json reviews,comments
    ```
 
-   Fix valid points in the layer that owns the code, then resolve the thread (`resolveReviewThread` mutation with its `id`). Reply with the reason to points you decline. Leave comments that need an owner decision open and report them.
-4. **Push and restack**, then return to step 1: a new head commit restarts checks and bots.
+   Fix and verify valid points in the layer that owns the code. Reply with the reason to points you decline. Leave comments that need an owner decision open and report them.
+4. **Publish fixes.** Use the repository's workflow to restack and push affected branches when their heads change. Resolve fixed threads after pushing (`resolveReviewThread` mutation with the thread ID). Mark completed drafts ready according to the repository's workflow so review can start.
+5. **Wait** when checks or bot reviews on the current head are the only remaining work you can advance. Use the harness's pull request watch tool when available. Otherwise use `gh pr checks <pr> --watch`, then check the reviews. Return to step 1 when checks, reviews, or heads change.
 
-Done when every pull request is ready, or only owner decisions remain. Report each pull request with its state, and each open owner decision with the pull requests it blocks.
+Done when every pull request is ready, or each remaining action requires an owner decision or is blocked by access or an external failure. Report each pull request's state and the action needed to clear each blocker.
