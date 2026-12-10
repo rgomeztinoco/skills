@@ -9,7 +9,7 @@ Review one pull request, or every pull request of a stack, as a single change at
 
 ## Setup
 
-Collect the pull requests. Given one layer of a stack, find the rest: `gh stack view --json`, `gt log` on Graphite, or follow the base branches. Check out the tip branch in its own worktree. Done when you hold every pull request bottom to top with its link, title, base and head.
+Collect the pull requests. Given one layer of a stack, find the rest: `gh stack view --json`, or follow the base branches. Check out the tip branch in its own worktree. Done when you hold every pull request bottom to top with its link, title, base and head.
 
 ## Review
 

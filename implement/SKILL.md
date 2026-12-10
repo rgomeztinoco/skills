@@ -25,10 +25,7 @@ When implementation and checks are complete, run `/code-review` and address its 
 
 ## Submission
 
-Use the repository's normal pull request workflow for a single branch. For a planned stack, create and submit the chain through the repository's stack tool.
-
-- **Graphite** when the repo is initialized for it (`.git/.graphite_repo_config` exists). Use `gt`.
-- **GitHub** otherwise. Follow the `gh-stack` skill for commands and dependency order, using the layer boundaries from the plan above.
+Use the repository's normal pull request workflow for a single branch. For a planned stack, follow the `gh-stack` skill for commands and dependency order, using the layer boundaries from the plan above.
 
 Document changes, relevant context, visual evidence and concerns in each pull request.
 Show the work in a visual manner, with screenshots or recordings, to help reviewers understand the impact of your changes.
